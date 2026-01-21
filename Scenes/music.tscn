@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bohrdj2l3iail"]
+
+[ext_resource type="AudioStream" uid="uid://coov7a3ytv1ul" path="res://src/music/funny-cartoon-music.mp3" id="1_fbmny"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer"]
+stream = ExtResource("1_fbmny")
+autoplay = true

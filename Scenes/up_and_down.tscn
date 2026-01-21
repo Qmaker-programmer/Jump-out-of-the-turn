@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckd8fogyf54u3"]
+
+[ext_resource type="Script" uid="uid://cbnp0wpxb2g37" path="res://scripts/node_2d.gd" id="1_obu2d"]
+[ext_resource type="Texture2D" uid="uid://csli6fwhqq1uh" path="res://src/images/icon.png" id="2_obu2d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7qst"]
+size = Vector2(497, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obu2d"]
+size = Vector2(496, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51iqb"]
+size = Vector2(30, 124)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_obu2d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 26)
+scale = Vector2(0.242492, 0.989072)
+texture = ExtResource("2_obu2d")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+collision_layer = 5
+collision_mask = 5
+gravity_scale = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+scale = Vector2(3.87714, 0.323977)
+texture = ExtResource("2_obu2d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_k7qst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_obu2d")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+node_a = NodePath("../RigidBody2D")
+node_b = NodePath("../StaticBody2D2")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(0, 26)
+shape = SubResource("RectangleShape2D_51iqb")

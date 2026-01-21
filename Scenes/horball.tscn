@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://1uv0b77x7efc"]
+
+[ext_resource type="Texture2D" uid="uid://csli6fwhqq1uh" path="res://src/images/icon.png" id="1_3h52b"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3h52b"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_sha3n"]
+points = PackedVector2Array(21.2538, -32.902, 25.5435, -27.2024, 25.5435, 27.7206, 21.2538, 33.4201, -20.4738, 33.4201, -24.3736, 27.2024, -24.3736, -27.2024, -19.6938, -32.902)
+
+[node name="RigidBody2D" type="RigidBody2D"]
+collision_layer = 5
+collision_mask = 5
+physics_material_override = SubResource("PhysicsMaterial_3h52b")
+gravity_scale = 8.0
+linear_velocity = Vector2(1000, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.931799, 0.820143)
+texture = ExtResource("1_3h52b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -0.5)
+scale = Vector2(2.33739, 1.58745)
+shape = SubResource("ConvexPolygonShape2D_sha3n")

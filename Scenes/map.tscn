@@ -1,0 +1,204 @@
+[gd_scene load_steps=21 format=3 uid="uid://b1f74qo1qiwcd"]
+
+[ext_resource type="Script" uid="uid://ba7sbj3j58sxk" path="res://scripts/gamemanager.gd" id="1_j4oe2"]
+[ext_resource type="Texture2D" uid="uid://mdlxjenqs6mc" path="res://src/images/mefascina.jpeg" id="2_riaky"]
+[ext_resource type="PackedScene" uid="uid://canoe2572lb0c" path="res://Scenes/pla.tscn" id="3_vtkp8"]
+[ext_resource type="Script" uid="uid://dshs3ihcpms32" path="res://scripts/pla.gd" id="4_rg57b"]
+[ext_resource type="PackedScene" uid="uid://dsw7n7fu4tut7" path="res://Scenes/player.tscn" id="5_macow"]
+[ext_resource type="Script" uid="uid://bbhl3jw3ibt57" path="res://scripts/spawner.gd" id="6_ltf6m"]
+[ext_resource type="PackedScene" uid="uid://dsa2eevfrxxen" path="res://Scenes/gato.tscn" id="7_uus22"]
+[ext_resource type="PackedScene" uid="uid://cl5c6prwipab3" path="res://Scenes/pelota.tscn" id="8_tuwt4"]
+[ext_resource type="PackedScene" uid="uid://ckd8fogyf54u3" path="res://Scenes/up_and_down.tscn" id="9_1ye5v"]
+[ext_resource type="Script" uid="uid://ctm3t6iov3vv1" path="res://scripts/area_2d.gd" id="10_8cxpi"]
+[ext_resource type="AudioStream" uid="uid://bvq6fhkhbah1n" path="res://src/sounds/golpe-fuerte-36583 (1).mp3" id="11_wpvg5"]
+[ext_resource type="Script" uid="uid://bjrdjc7wba0pb" path="res://scripts/GUI.gd" id="12_078fj"]
+[ext_resource type="Texture2D" uid="uid://bfwlksadixxo8" path="res://src/images/plataformas.icon.png" id="13_unquq"]
+[ext_resource type="Texture2D" uid="uid://b1po44p7yvx7n" path="res://src/images/icon.svg" id="14_pptwf"]
+[ext_resource type="PackedScene" uid="uid://cg3yxxq7wc1ke" path="res://Scenes/pelota2.tscn" id="15_ak4ow"]
+[ext_resource type="PackedScene" uid="uid://1uv0b77x7efc" path="res://Scenes/horball.tscn" id="16_ajvq6"]
+[ext_resource type="PackedScene" uid="uid://cenum5i5fgolo" path="res://Scenes/enemy.tscn" id="17_cwq17"]
+[ext_resource type="Script" uid="uid://bilkcsnfwjdxe" path="res://scripts/chache_deleter.gd" id="18_a0h6a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oysan"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bssq0"]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(372, 228)
+script = ExtResource("1_j4oe2")
+metadata/_edit_horizontal_guides_ = [23.0]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2"]
+z_index = -5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = 3.0
+offset_right = 222.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.870386, 0.763794)
+size_flags_horizontal = 4
+texture = ExtResource("2_riaky")
+metadata/_edit_use_anchors_ = true
+
+[node name="StaticBody2D" parent="." instance=ExtResource("3_vtkp8")]
+position = Vector2(166, 513)
+scale = Vector2(115.817, 3.17764)
+script = ExtResource("4_rg57b")
+
+[node name="CharacterBody2D" parent="." groups=["player"] instance=ExtResource("5_macow")]
+position = Vector2(149, 39)
+scale = Vector2(0.946149, 0.542506)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+
+[node name="spawner2" type="Node2D" parent="CharacterBody2D"]
+position = Vector2(-828, 277)
+script = ExtResource("6_ltf6m")
+spawn_scene = ExtResource("7_uus22")
+
+[node name="Marker2D" type="Marker2D" parent="CharacterBody2D/spawner2"]
+position = Vector2(761, -1152)
+
+[node name="Timer" type="Timer" parent="CharacterBody2D/spawner2"]
+wait_time = 0.5
+autostart = true
+
+[node name="spawner" type="Node2D" parent="."]
+position = Vector2(-679, 316)
+script = ExtResource("6_ltf6m")
+spawn_scene = ExtResource("8_tuwt4")
+
+[node name="Marker2D" type="Marker2D" parent="spawner"]
+position = Vector2(785, -1182)
+
+[node name="Timer" type="Timer" parent="spawner"]
+wait_time = 0.5
+autostart = true
+
+[node name="Node2D" parent="." instance=ExtResource("9_1ye5v")]
+position = Vector2(218, 225)
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("10_8cxpi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(112, 5261)
+shape = SubResource("WorldBoundaryShape2D_oysan")
+
+[node name="ColorRect" type="ColorRect" parent="Area2D"]
+offset_left = -25109.0
+offset_top = 5213.0
+offset_right = 31681.0
+offset_bottom = 24460.0
+color = Color(1, 0.054902, 0.0196078, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D"]
+stream = ExtResource("11_wpvg5")
+volume_db = 24.0
+bus = &"soundefect"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("12_078fj")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+self_modulate = Color(0.337255, 1, 0.298039, 1)
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(5.2606, 4.71113)
+text = "Time: 0.0"
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+self_modulate = Color(0, 1, 0.101961, 1)
+offset_left = 2.0
+offset_top = 129.0
+offset_right = 126.0
+offset_bottom = 152.0
+scale = Vector2(3.29316, 5.61557)
+text = "Best time: None"
+
+[node name="left" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2(23, 494)
+texture_normal = ExtResource("13_unquq")
+texture_pressed = ExtResource("14_pptwf")
+
+[node name="right" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2(220, 497)
+texture_normal = ExtResource("13_unquq")
+texture_pressed = ExtResource("14_pptwf")
+
+[node name="jump" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2(1090, 516)
+texture_normal = ExtResource("13_unquq")
+texture_pressed = ExtResource("14_pptwf")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="spawner2" type="Node2D" parent="."]
+position = Vector2(-679, 316)
+script = ExtResource("6_ltf6m")
+spawn_scene = ExtResource("15_ak4ow")
+
+[node name="Marker2D" type="Marker2D" parent="spawner2"]
+position = Vector2(1273, -937)
+
+[node name="Timer" type="Timer" parent="spawner2"]
+wait_time = 0.5
+autostart = true
+
+[node name="spawner3" type="Node2D" parent="."]
+position = Vector2(-679, 316)
+script = ExtResource("6_ltf6m")
+spawn_scene = ExtResource("16_ajvq6")
+
+[node name="Marker2D" type="Marker2D" parent="spawner3"]
+position = Vector2(1042, -372)
+
+[node name="Timer" type="Timer" parent="spawner3"]
+wait_time = 0.5
+autostart = true
+
+[node name="spawner4" type="Node2D" parent="."]
+position = Vector2(-679, 316)
+script = ExtResource("6_ltf6m")
+spawn_scene = ExtResource("17_cwq17")
+
+[node name="Marker2D" type="Marker2D" parent="spawner4"]
+position = Vector2(859, -623)
+
+[node name="Timer" type="Timer" parent="spawner4"]
+wait_time = 5.0
+autostart = true
+
+[node name="Area2D2" type="Area2D" parent="."]
+script = ExtResource("18_a0h6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(-689, 11206)
+shape = SubResource("WorldBoundaryShape2D_bssq0")
+
+[connection signal="timeout" from="CharacterBody2D/spawner2/Timer" to="CharacterBody2D/spawner2" method="_on_timer_timeout"]
+[connection signal="timeout" from="spawner/Timer" to="spawner" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="finished" from="Area2D/AudioStreamPlayer" to="Area2D" method="_on_audio_stream_player_finished"]
+[connection signal="pressed" from="CanvasLayer/left" to="CanvasLayer" method="_on_left_pressed"]
+[connection signal="pressed" from="CanvasLayer/right" to="CanvasLayer" method="_on_right_pressed"]
+[connection signal="pressed" from="CanvasLayer/jump" to="CanvasLayer" method="_on_jump_pressed"]
+[connection signal="released" from="CanvasLayer/jump" to="CanvasLayer" method="_on_jump_released"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="spawner2/Timer" to="spawner2" method="_on_timer_timeout"]
+[connection signal="timeout" from="spawner3/Timer" to="spawner3" method="_on_timer_timeout"]
+[connection signal="timeout" from="spawner4/Timer" to="spawner4" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

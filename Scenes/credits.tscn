@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://ly125d0072a6"]
+
+[ext_resource type="Script" uid="uid://bhpgo4swfyu6b" path="res://scripts/credits.gd" id="1_ccovl"]
+[ext_resource type="Texture2D" uid="uid://bcq6yptexukvg" path="res://src/images/meme.png" id="2_1bamb"]
+[ext_resource type="Texture2D" uid="uid://wex0s5srii4h" path="res://src/images/plataformas.png" id="3_xelri"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ccovl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576.25, 336)
+scale = Vector2(3.6388, 3.65217)
+texture = ExtResource("2_1bamb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 42.0
+offset_bottom = 38.0
+scale = Vector2(28.9069, 4.68465)
+color = Color(0, 0.227451, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 340.0
+offset_bottom = 21.0
+scale = Vector2(3.3798, 8.3377)
+text = "Created by Andrés Santiago Ávalos Gallegos"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 601.0
+offset_top = 185.0
+offset_right = 641.0
+offset_bottom = 225.0
+scale = Vector2(13.9418, 3.51634)
+color = Color(0, 0.227451, 0.65098, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(855.716, 255.713)
+scale = Vector2(0.481542, 0.468121)
+texture = ExtResource("3_xelri")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 941.716
+offset_top = 220.713
+offset_right = 1036.72
+offset_bottom = 243.713
+scale = Vector2(2.15885, 3.57749)
+text = "Using Godot"
+
+[node name="Button" type="Button" parent="."]
+offset_left = 633.0
+offset_top = 207.0
+offset_right = 670.0
+offset_bottom = 238.0
+scale = Vector2(3.63189, 3.16492)
+text = "exit"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

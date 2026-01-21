@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://cg3yxxq7wc1ke"]
+
+[ext_resource type="Texture2D" uid="uid://bcq6yptexukvg" path="res://src/images/meme.png" id="1_6mql0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sha3n"]
+size = Vector2(122.208, 126.754)
+
+[node name="RigidBody2D" type="RigidBody2D"]
+collision_layer = 5
+collision_mask = 5
+mass = 1000.0
+gravity_scale = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.8147e-06, 0.0760877)
+scale = Vector2(0.365931, 0.555954)
+texture = ExtResource("1_6mql0")
+region_enabled = true
+region_rect = Rect2(0, 0, 318, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.19209e-06, -1.37091e-06)
+scale = Vector2(0.949198, 0.773154)
+shape = SubResource("RectangleShape2D_sha3n")
